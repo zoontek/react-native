@@ -63,6 +63,11 @@ be the same from one build to the next, so a result delivered after an app
 update can be dropped. Keep the owner class's name (for example with
 `-keepnames`) if results must survive across builds.
 
+Contract class names are kept for you: React Native's consumer ProGuard rules
+keep the name of every `ActivityResultContract` subclass. Without that rule, R8
+can merge two contract classes into one class, and two launchers of one owner
+then get the same key and the second registration throws.
+
 Registering the same contract class twice from one owner throws
 `IllegalStateException`. In that case use the overload that takes a key:
 

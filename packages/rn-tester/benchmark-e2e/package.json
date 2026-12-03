@@ -1,0 +1,18 @@
+{
+  "name": "@react-native/rntester-benchmark-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Runs the RNTester Benchmarks screen on a simulator or device and prints the results",
+  "scripts": {
+    "doctor": "E2E_TELEMETRY_DISABLED=1 e2e doctor",
+    "test": "E2E_TELEMETRY_DISABLED=1 e2e run"
+  },
+  "engines": {
+    "node": "^22.22.3 || >=24.8.0"
+  },
+  "devDependencies": {
+    "@e2e-dev/core": "0.26.1",
+    "@e2e-dev/mobile": "0.13.1",
+    "e2e": "0.26.1"
+  }
+}

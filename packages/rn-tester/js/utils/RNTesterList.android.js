@@ -434,6 +434,11 @@ const APIs: Array<RNTesterModuleInfo> = (
           },
         ]
       : []),
+    {
+      key: 'BenchmarkExample',
+      category: 'Basic',
+      module: require('../examples/Benchmark/BenchmarkIndex'),
+    },
     ...RNTesterListFbInternal.APIs,
   ] as Array<?RNTesterModuleInfo>
 ).filter(Boolean);

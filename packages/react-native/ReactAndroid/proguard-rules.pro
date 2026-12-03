@@ -51,6 +51,11 @@
 -keep,includedescriptorclasses class com.facebook.react.turbomodule.core.** { *; }
 -keep,includedescriptorclasses class com.facebook.react.internal.turbomodule.core.** { *; }
 
+# ReactContext.registerForActivityResult keys each launcher by its contract class name.
+# Keep those names, so R8 neither renames contract classes nor merges two of them into one
+# class, which would give both launchers the same key.
+-keepnames class * extends androidx.activity.result.contract.ActivityResultContract
+
 # Let tools outside the app's own code, such as OS accessibility and UI-understanding
 # services, identify the views React Native renders: UIManagerHelper returns the
 # UIManager for a view's React context, and UIManager.resolveView(reactTag) returns the
